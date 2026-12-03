@@ -1,4 +1,4 @@
-import { ROOMS, VENUES, LIGHTS, tour } from './config.js';
+import { ROOMS, VENUES, LIGHTS, tour, FLY } from './config.js';
 import { Viewer } from './viewer.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], app = $('#app');
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -140,7 +140,7 @@ lr.oninput = () => setLight(lights(room)[lr.value]);
 
 /* ---------- room list + venue mark ---------- */
 const MARK = { mara: ['assets/logo/mara-wordmark-offwhite.svg', 'Mara'], pardon: ['assets/logo/pardon-hero-white.svg', 'Pardon'], milky: [null, 'Milky Lane'] };
-function brand() { const v = ROOMS[room].venue, [src, name] = MARK[v]; app.dataset.venue = v; $('#mark').hidden = !src; $('#markText').hidden = !!src; $('#markText').textContent = name; if (src) { $('#mark').src = src; $('#mark').alt = name; } }
+function brand() { const v = ROOMS[room].venue, [src, name] = MARK[v]; app.dataset.venue = v; $('#fly').hidden = !FLY[v]; $('#mark').hidden = !src; $('#markText').hidden = !!src; $('#markText').textContent = name; if (src) { $('#mark').src = src; $('#mark').alt = name; } }
 function list() {
   const t = tour(ROOMS[room].venue); $('#rooms').hidden = t.length < 2;
   $('#roomList').replaceChildren(...t.map(k => { const b = document.createElement('button'); b.textContent = ROOMS[k].title; if (k === room) b.setAttribute('aria-current', 'true'); b.onclick = () => { $('#rooms').open = false; if (k !== room) enter(k, false, ROOMS[k].start.bearing); }; return b; }));
@@ -158,10 +158,10 @@ function plan() {
 }
 
 /* ---------- reset ---------- */
-function toBuilding(push = true) { run++; imgRun++; clearTimeout(put.t); select.stop?.(); video.removeAttribute('src'); video.load(); video.classList.remove('on'); $('#error').hidden = true; busy(); viewer?.clear(); if (viewer) { viewer.vx = viewer.vy = 0; viewer.anim = null; } $('#interior').classList.remove('on'); $('#light').classList.remove('busy'); room = null; light = shown = want = 'day'; $('#rooms').open = false; scene('building'); layoutPins(); if (push && location.hash) history.pushState(null, '', location.pathname + location.search); }
+function toBuilding(push = true) { closeFly(); run++; imgRun++; clearTimeout(put.t); select.stop?.(); video.removeAttribute('src'); video.load(); video.classList.remove('on'); $('#error').hidden = true; busy(); viewer?.clear(); if (viewer) { viewer.vx = viewer.vy = 0; viewer.anim = null; } $('#interior').classList.remove('on'); $('#light').classList.remove('busy'); room = null; light = shown = want = 'day'; $('#rooms').open = false; scene('building'); layoutPins(); if (push && location.hash) history.pushState(null, '', location.pathname + location.search); }
 $('#back').onclick = $('#outroBack').onclick = () => toBuilding();
 addEventListener('popstate', () => { const v = location.hash.slice(1); VENUES[v] ? select(v) : toBuilding(false); });
-addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('#rooms').open) { $('#rooms').open = false; $('#rooms summary').focus(); } else if (app.dataset.scene !== 'building') toBuilding(); });
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#flyer').hidden) closeFly(); else if ($('#rooms').open) { $('#rooms').open = false; $('#rooms summary').focus(); } else if (app.dataset.scene !== 'building') toBuilding(); });
 scene('building'); layoutPins();
 if (VENUES[location.hash.slice(1)]) select(location.hash.slice(1));
 
@@ -172,3 +172,9 @@ if (VENUES[location.hash.slice(1)]) select(location.hash.slice(1));
     fs.hidden = false; fs.onclick = () => (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen()).catch(() => {});
     document.addEventListener('fullscreenchange', sync); sync();
   } }
+
+/* ---------- fly-through film ---------- */
+function closeFly() { const f = $('#flyer'), v = $('#flyv'); if (f.hidden) return; v.pause(); v.removeAttribute('src'); v.load(); f.hidden = true; $('#fly').focus(); }
+$('#fly').onclick = () => { const v = $('#flyv'), src = FLY[ROOMS[room]?.venue]; if (!src) return; v.src = src; $('#flyer').hidden = false; v.play().catch(() => {}); $('#flyClose').focus(); };
+$('#flyClose').onclick = closeFly;
+$('#flyv').onended = closeFly;

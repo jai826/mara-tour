@@ -44,3 +44,7 @@ export const VENUES = {
     film: { sd: 'assets/film/pardon-approach_day_v02_1080p.mp4', hd: 'assets/film/pardon-approach_day_v02_1080p.mp4' } },
   milky: { name: 'Milky Lane', room: Object.keys(ROOMS).find(k => k.startsWith('l1')) ?? null, film: null }
 };
+
+// Fly-through films shown by the "Watch the fly-through" button (venues without one show no button).
+export const FLY = {
+  pardon: 'assets/film/pardon-flythrough_v01_1080p.mp4' };
