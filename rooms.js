@@ -301,7 +301,7 @@ export const DESIGN = {
   },
   "images": {
    "day": {
-    "lo": "assets/pano/m11-lockers_day_v02_4k.jpg",
+    "lo": "assets/pano/m11-lockers_day_v03_4k.jpg",
     "hi": null
    }
   },
@@ -595,11 +595,11 @@ export const DESIGN = {
   "centre": 0,
   "start": {
    "bearing": 0,
-   "pitch": -8
+   "pitch": -4
   },
   "images": {
    "day": {
-    "lo": "assets/pano/m8s-shower_day_v01_4k.jpg",
+    "lo": "assets/pano/m8s-shower_day_v02_4k.jpg",
     "hi": null
    }
   },
@@ -607,12 +607,12 @@ export const DESIGN = {
    {
     "text": "Rain shower",
     "u": 0.5,
-    "v": 0.3566
+    "v": 0.4279
    },
    {
     "text": "Shared bathroom",
-    "u": 0.0,
-    "v": 0.6507,
+    "u": 0.2465,
+    "v": 0.5876,
     "to": "m8-bathroom"
    }
   ]
@@ -623,11 +623,11 @@ export const DESIGN = {
   "centre": 180,
   "start": {
    "bearing": 180,
-   "pitch": -10
+   "pitch": -8
   },
   "images": {
    "day": {
-    "lo": "assets/pano/m8w-toilet_day_v01_4k.jpg",
+    "lo": "assets/pano/m8w-toilet_day_v02_4k.jpg",
     "hi": null
    }
   },
@@ -635,12 +635,12 @@ export const DESIGN = {
    {
     "text": "Toilet",
     "u": 0.5,
-    "v": 0.8111
+    "v": 0.689
    },
    {
     "text": "Shared bathroom",
-    "u": 0.0,
-    "v": 0.6704,
+    "u": 0.7737,
+    "v": 0.556,
     "to": "m8-bathroom"
    }
   ]
