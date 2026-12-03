@@ -169,12 +169,12 @@ export const DESIGN = {
   },
   "images": {
    "day": {
-    "lo": "assets/pano/m1-reception_day_v04_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/m1-reception_day_v05_4k.jpg",
+    "hi": "assets/pano/m1-reception_day_v05_8k.jpg"
    },
    "night": {
-    "lo": "assets/pano/m1-reception_night_v04_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/m1-reception_night_v05_4k.jpg",
+    "hi": "assets/pano/m1-reception_night_v05_8k.jpg"
    }
   },
   "labels": [
@@ -421,20 +421,20 @@ export const DESIGN = {
   },
   "images": {
    "morning": {
-    "lo": "assets/pano/m6-private_morning_v03_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/m6-private_morning_v04_4k.jpg",
+    "hi": "assets/pano/m6-private_morning_v04_8k.jpg"
    },
    "day": {
-    "lo": "assets/pano/m6-private_day_v03_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/m6-private_day_v04_4k.jpg",
+    "hi": "assets/pano/m6-private_day_v04_8k.jpg"
    },
    "sunset": {
-    "lo": "assets/pano/m6-private_sunset_v03_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/m6-private_sunset_v04_4k.jpg",
+    "hi": "assets/pano/m6-private_sunset_v04_8k.jpg"
    },
    "night": {
-    "lo": "assets/pano/m6-private_night_v03_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/m6-private_night_v04_4k.jpg",
+    "hi": "assets/pano/m6-private_night_v04_8k.jpg"
    }
   },
   "labels": [
@@ -509,8 +509,8 @@ export const DESIGN = {
   },
   "images": {
    "day": {
-    "lo": "assets/pano/m8-bathroom_day_v04_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/m8-bathroom_day_v05_4k.jpg",
+    "hi": "assets/pano/m8-bathroom_day_v05_8k.jpg"
    }
   },
   "labels": [
@@ -554,8 +554,8 @@ export const DESIGN = {
   },
   "images": {
    "day": {
-    "lo": "assets/pano/m8f-bathroom_day_v03_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/m8f-bathroom_day_v04_4k.jpg",
+    "hi": "assets/pano/m8f-bathroom_day_v04_8k.jpg"
    }
   },
   "labels": [
@@ -905,8 +905,8 @@ export const DESIGN = {
   },
   "images": {
    "day": {
-    "lo": "assets/pano/s1-stair_day_v03_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/s1-stair_day_v04_4k.jpg",
+    "hi": "assets/pano/s1-stair_day_v04_8k.jpg"
    }
   },
   "labels": [
