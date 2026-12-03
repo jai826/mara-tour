@@ -66,3 +66,15 @@ header{position:absolute;left:20px;top:calc(20px + var(--safe-t));background:var
 #roomList button{text-align:left;padding:10px 14px;min-height:44px;flex:none;border-radius:2px}#roomList button:hover{background:var(--terra)}#roomList [aria-current]{color:#fff;box-shadow:inset 3px 0 var(--clay)}
 @media (max-width:820px){#rooms{left:12px;top:calc(86px + var(--safe-t))}#roomList{max-height:calc(100vh - 400px)}}
 @media (max-height:480px){#rooms{left:auto;right:12px;top:calc(76px + var(--safe-t))}#roomList{max-height:calc(100vh - 150px)}}
+
+/* portrait phones: a stacked venue list under the building instead of floating pins */
+#venueList{display:none}
+@media (max-aspect-ratio:4/5){
+ #app[data-scene=building] #venueList{display:flex;flex-direction:column;gap:10px;position:absolute;left:16px;right:16px;bottom:calc(52px + var(--safe-b));z-index:3}
+ .vbtn{position:relative;background:rgba(255,255,255,.07);color:inherit;border:1px solid rgba(255,255,255,.22);border-radius:3px;padding:14px 18px;text-align:left;line-height:1.15;min-height:56px;cursor:pointer}
+ .vbtn b{display:block;font:400 22px/1.1 Gambarino,serif}.vbtn span{font-size:13px;color:var(--sand)}
+ .vbtn.pardon b,.vbtn.pardon span{font-family:"JetBrains Mono",monospace}.vbtn.pardon b{font-size:18px}
+ .vbtn:active{background:var(--terra)}.vbtn:after{content:"\203A";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:28px;opacity:.7}
+ #building .pin,#building .hint{display:none!important}
+ #building .frame{top:calc(16px + var(--safe-t));transform:none;height:min(125vw,calc(100% - 300px))}
+}

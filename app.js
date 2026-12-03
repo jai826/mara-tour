@@ -45,6 +45,7 @@ function layoutPins() {
 }
 new ResizeObserver(layoutPins).observe($('#frame')); document.fonts?.ready.then(layoutPins);
 if (!VENUES.milky.room) $$('[data-venue=milky]').forEach(e => e.remove());
+$$('.vbtn').forEach(b => b.onclick = () => select(b.dataset.venue));
 const hot = v => $$('.region,.pin').forEach(e => e.classList.toggle('hot', e.dataset.venue === v));
 $$('.region,.pin').forEach(e => { e.onpointerenter = () => hot(e.dataset.venue); e.onpointerleave = () => hot(null); e.onfocus = () => hot(e.dataset.venue); e.onblur = () => hot(null); e.onclick = ev => { ev.preventDefault(); select(e.dataset.venue); }; });
 const ov = $('#overview'); ov.onerror = () => { ov.onerror = null; fail('The building image didn’t load.', () => { ov.removeAttribute('srcset'); ov.src = 'assets/img/overview_2k.jpg?' + Date.now(); }, 'Reload', () => location.reload()); };
