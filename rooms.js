@@ -169,11 +169,11 @@ export const DESIGN = {
   },
   "images": {
    "day": {
-    "lo": "assets/pano/m1-reception_day_v03_4k.jpg",
+    "lo": "assets/pano/m1-reception_day_v04_4k.jpg",
     "hi": null
    },
    "night": {
-    "lo": "assets/pano/m1-reception_night_v03_4k.jpg",
+    "lo": "assets/pano/m1-reception_night_v04_4k.jpg",
     "hi": null
    }
   },
