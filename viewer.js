@@ -2,11 +2,12 @@
 const VS = `#version 300 es
 in vec2 p;out vec2 s;void main(){s=p;gl_Position=vec4(p,0.,1.);}`;
 const FS = `#version 300 es
-precision highp float;in vec2 s;out vec4 o;uniform sampler2D A,B;uniform float mixv,yaw,pitch,tanv,aspect,cA,cB;
-vec3 look(sampler2D t,vec3 d,float c){float b=atan(d.x,d.z);float u=fract((b-c)/6.28318530718+.5);float v=.5-asin(clamp(d.y,-1.,1.))/3.14159265359;return textureLod(t,vec2(u,v),0.).rgb;}
+precision highp float;in vec2 s;out vec4 o;uniform sampler2D A,B;uniform float mixv,yaw,pitch,tanv,aspect,cA,cB,hq;uniform vec2 sA,sB;
+vec3 cr(sampler2D t,vec2 uv,vec2 ts){vec2 sp=uv*ts,tc=floor(sp-.5)+.5,f=sp-tc;vec2 w0=f*(-.5+f*(1.-.5*f)),w1=1.+f*f*(-2.5+1.5*f),w2=f*(.5+f*(2.-1.5*f)),w3=f*f*(-.5+.5*f),w12=w1+w2;vec2 t0=(tc-1.)/ts,t3=(tc+2.)/ts,t12=(tc+w2/w12)/ts;vec3 r=(textureLod(t,vec2(t0.x,t0.y),0.).rgb*w0.x+textureLod(t,vec2(t12.x,t0.y),0.).rgb*w12.x+textureLod(t,vec2(t3.x,t0.y),0.).rgb*w3.x)*w0.y+(textureLod(t,vec2(t0.x,t12.y),0.).rgb*w0.x+textureLod(t,vec2(t12.x,t12.y),0.).rgb*w12.x+textureLod(t,vec2(t3.x,t12.y),0.).rgb*w3.x)*w12.y+(textureLod(t,vec2(t0.x,t3.y),0.).rgb*w0.x+textureLod(t,vec2(t12.x,t3.y),0.).rgb*w12.x+textureLod(t,vec2(t3.x,t3.y),0.).rgb*w3.x)*w3.y;return clamp(r,0.,1.);}
+vec3 look(sampler2D t,vec3 d,float c,vec2 ts){float b=atan(d.x,d.z);float u=fract((b-c)/6.28318530718+.5);float v=.5-asin(clamp(d.y,-1.,1.))/3.14159265359;return hq>.5?cr(t,vec2(u,v),ts):textureLod(t,vec2(u,v),0.).rgb;}
 void main(){vec3 r=normalize(vec3(s.x*tanv*aspect,s.y*tanv,1.));float cp=cos(pitch),sp=sin(pitch),cy=cos(yaw),sy=sin(yaw);
 vec3 q=vec3(r.x,r.y*cp+r.z*sp,-r.y*sp+r.z*cp);vec3 d=vec3(q.x*cy+q.z*sy,q.y,-q.x*sy+q.z*cy);
-vec3 a=look(A,d,cA);o=vec4(mixv>0.?mix(a,look(B,d,cB),mixv):a,1.);}`;
+vec3 a=look(A,d,cA,sA);o=vec4(mixv>0.?mix(a,look(B,d,cB,sB),mixv):a,1.);}`;
 const R = Math.PI / 180;
 export class Viewer {
   constructor(canvas, onFrame) {
@@ -23,7 +24,7 @@ export class Viewer {
     const p = this.p = g.createProgram(); g.attachShader(p, sh(g.VERTEX_SHADER, VS)); g.attachShader(p, sh(g.FRAGMENT_SHADER, FS)); g.linkProgram(p); g.useProgram(p);
     g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
     const l = g.getAttribLocation(p, 'p'); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 2, g.FLOAT, false, 0, 0);
-    this.u = n => g.getUniformLocation(p, n); this.loc = Object.fromEntries(['A', 'B', 'mixv', 'yaw', 'pitch', 'tanv', 'aspect', 'cA', 'cB'].map(n => [n, this.u(n)]));
+    this.u = n => g.getUniformLocation(p, n); this.loc = Object.fromEntries(['A', 'B', 'mixv', 'yaw', 'pitch', 'tanv', 'aspect', 'cA', 'cB', 'hq', 'sA', 'sB'].map(n => [n, this.u(n)]));
     this.max = g.getParameter(g.MAX_TEXTURE_SIZE); this.a = this.b = null; this.ok = true;
   }
   tex(bmp) {
@@ -35,7 +36,7 @@ export class Viewer {
   }
   // Put an image on screen. The viewing direction is never touched here.
   show(bmp, centre, ms = 700) {
-    const t = { t: this.tex(bmp), c: centre * R };
+    const t = { t: this.tex(bmp), c: centre * R, w: bmp.width, h: bmp.height };
     if (this.b) this.finish();
     if (!this.a || !ms) { if (this.a) this.g.deleteTexture(this.a.t); this.a = t; this.draw(); return; }
     this.b = t; this.fade = 0; this.fadeMs = ms; this.f0 = performance.now(); this.kick();
@@ -64,6 +65,9 @@ export class Viewer {
     const g = this.g, L = this.loc; g.viewport(0, 0, w, h); g.useProgram(this.p);
     g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, this.a.t); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, (this.b || this.a).t); g.activeTexture(g.TEXTURE0);
     g.uniform1i(L.A, 0); g.uniform1i(L.B, 1); g.uniform1f(L.mixv, this.b ? this.fade : 0); g.uniform1f(L.cA, this.a.c); g.uniform1f(L.cB, (this.b || this.a).c);
+    const A2 = this.a, B2 = this.b || this.a; g.uniform2f(L.sA, A2.w, A2.h); g.uniform2f(L.sB, B2.w, B2.h);
+    // bicubic only where the image is enlarged on screen (screen pixels per degree above the image's)
+    g.uniform1f(L.hq, h / (2 * Math.atan(this.tanv()) / R) > A2.w / 360 * 1.15 ? 1 : 0);
     g.uniform1f(L.yaw, this.yaw * R); g.uniform1f(L.pitch, this.pitch * R); g.uniform1f(L.tanv, this.tanv()); g.uniform1f(L.aspect, w / h); g.drawArrays(g.TRIANGLES, 0, 3);
     this.onFrame?.();
   }

@@ -99,11 +99,15 @@ async function enter(r, fresh, bearing) {
   if (fresh) { viewer.clear(); $('#interior').classList.remove('on'); }
   const next = pick(r, want);
   try {
-    const prev = room, s = ROOMS[r].start; let b = await bitmap(ROOMS[r].images[next].lo); if (id !== imgRun) return b.close();
+    const prev = room, s = ROOMS[r].start, lo = ROOMS[r].images[next].lo; let b = null, quick = false;
+    // not downloaded yet: show the small preview at once, the full image fades in when it arrives
+    if (!cache.has(lo) && lo.includes('_4k.jpg')) { try { b = await bitmap(lo.replace('_4k.jpg', '_1k.jpg')); quick = true; } catch { b = null; } }
+    if (!b) b = await bitmap(lo); if (id !== imgRun) return b.close();
     room = r; light = shown = next; ticks(); brand(); list(); buildLabels(); plan(); $('#room').textContent = ROOMS[r].title;
     scene('interior');
     viewer.vx = viewer.vy = 0; viewer.anim = null; viewer.yaw = bearing ?? s.bearing; viewer.pitch = fresh ? s.pitch : viewer.pitch; if (fresh) viewer.fov = ROOMS[r].venue === 'pardon' ? 125 : 115;  /* Pardon's rooms are tight: owner asked for a wider view */
     viewer.show(b, ROOMS[r].centre, fresh || prev === null ? 0 : 600); b.close(); busy();
+    if (quick) bitmap(lo).then(b4 => { if (id !== imgRun || light !== next) return b4.close(); viewer.show(b4, ROOMS[r].centre, 450); b4.close(); }).catch(() => {});
     put.t = setTimeout(() => sharpen(r, light, id), 1200);
     requestAnimationFrame(() => { $('#interior').classList.add('on'); viewer.draw(); });
     warm([...lights(r).map(l => ROOMS[r].images[l].lo), ...ROOMS[r].labels.filter(l => l.to).map(l => ROOMS[l.to].images[pick(l.to, want)].lo)]);
@@ -157,3 +161,11 @@ addEventListener('popstate', () => { const v = location.hash.slice(1); VENUES[v]
 addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('#rooms').open) { $('#rooms').open = false; $('#rooms summary').focus(); } else if (app.dataset.scene !== 'building') toBuilding(); });
 scene('building'); layoutPins();
 if (VENUES[location.hash.slice(1)]) select(location.hash.slice(1));
+
+/* ---------- full screen (where the browser allows it) ---------- */
+{ const fs = document.getElementById('fs'), root = document.documentElement;
+  if (fs && document.fullscreenEnabled) {
+    const sync = () => { const on = !!document.fullscreenElement; fs.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen'); fs.classList.toggle('on', on); };
+    fs.hidden = false; fs.onclick = () => (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen()).catch(() => {});
+    document.addEventListener('fullscreenchange', sync); sync();
+  } }
