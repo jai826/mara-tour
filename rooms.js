@@ -379,11 +379,11 @@ export const DESIGN = {
   },
   "images": {
    "day": {
-    "lo": "assets/pano/m5-shared_day_v03_4k.jpg",
+    "lo": "assets/pano/m5-shared_day_v04_4k.jpg",
     "hi": null
    },
    "night": {
-    "lo": "assets/pano/m5-shared_night_v03_4k.jpg",
+    "lo": "assets/pano/m5-shared_night_v04_4k.jpg",
     "hi": null
    }
   },
