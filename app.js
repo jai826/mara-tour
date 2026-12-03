@@ -93,6 +93,9 @@ function frame() {
   }
   const c = $('#cone'); if (c) c.setAttribute('transform', `translate(${ROOMS[room].plan}) rotate(${viewer.yaw})`);
 }
+// Default view width per room. Owner: Pardon wider (tight rooms); shared showers and toilets wider still.
+const TIGHT = { 'm8s-shower': 130, 'm8w-toilet': 130 };
+const fovFor = r => TIGHT[r] ?? (ROOMS[r].venue === 'pardon' ? 125 : 115);
 async function enter(r, fresh, bearing) {
   if (!viewer) { try { viewer = new Viewer($('#gl'), frame); viewer.onLost = () => busy('Restoring view'); viewer.onRestored = () => { const id = ++imgRun; put(room, light, 0, id).then(() => busy()).catch(() => fail('The view didn’t come back.', () => enter(room, true))); }; window.__viewer = viewer; } catch { return fail('This browser can’t show the 360° view. Try an up-to-date version of Chrome, Safari, Edge or Firefox.', () => enter(r, fresh)); } }
   const id = ++imgRun; clearTimeout(put.t); busy('Loading ' + ROOMS[r].title); delete app.dataset.res;
@@ -105,7 +108,7 @@ async function enter(r, fresh, bearing) {
     if (!b) b = await bitmap(lo); if (id !== imgRun) return b.close();
     room = r; light = shown = next; ticks(); brand(); list(); buildLabels(); plan(); $('#room').textContent = ROOMS[r].title;
     scene('interior');
-    viewer.vx = viewer.vy = 0; viewer.anim = null; viewer.yaw = bearing ?? s.bearing; viewer.pitch = fresh ? s.pitch : viewer.pitch; if (fresh) viewer.fov = ROOMS[r].venue === 'pardon' ? 125 : 115;  /* Pardon's rooms are tight: owner asked for a wider view */
+    viewer.vx = viewer.vy = 0; viewer.anim = null; viewer.yaw = bearing ?? s.bearing; viewer.pitch = fresh ? s.pitch : viewer.pitch; viewer.fov = fovFor(r);  /* every room opens at its own natural width, however you arrive */
     viewer.show(b, ROOMS[r].centre, fresh || prev === null ? 0 : 600); b.close(); busy();
     if (quick) bitmap(lo).then(b4 => { if (id !== imgRun || light !== next) return b4.close(); viewer.show(b4, ROOMS[r].centre, 450); b4.close(); }).catch(() => {});
     put.t = setTimeout(() => sharpen(r, light, id), 1200);
