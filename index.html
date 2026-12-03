@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mara &amp; Pardon</title><meta name="robots" content="noindex">
+<link rel="preload" href="assets/fonts/Gambarino-Regular.otf" as="font" type="font/otf" crossorigin>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="app" data-scene="building">
+  <section id="building" aria-label="6 Ocean Street, Maroochydore">
+    <div class="frame" id="frame">
+      <img id="overview" alt="Street view of 6 Ocean Street with the Mara and Pardon entries"
+        src="assets/img/overview_2k.jpg" srcset="assets/img/overview_2k.jpg 1920w, assets/img/overview_4k.jpg 3840w" sizes="(max-aspect-ratio: 4/5) 180vw, 100vw">
+      <svg id="regions" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-label="Choose a venue">
+        <a class="region" href="#mara" data-venue="mara" aria-label="Explore Mara, boutique hostel">
+          <polygon points="278,22 1590,497 1590,668 398,520 278,570"/><polygon points="528,690 852,698 877,700 877,982 852,982 556,1018 528,1023"/></a>
+        <a class="region pardon" href="#pardon" data-venue="pardon" aria-label="Explore Pardon, speakeasy">
+          <polygon points="879,700 1066,706 1254,712 1254,937 1066,958 879,977"/></a>
+        <a class="region milky" href="#milky" data-venue="milky" aria-label="Explore Milky Lane">
+          <polygon points="1258,712 1606,722 1612,892 1410,917 1258,936"/></a>
+      </svg>
+      <button class="pin" data-venue="mara" data-x="703" data-y="610"><b>Mara</b><span>Boutique hostel</span></button>
+      <button class="pin pardon" data-venue="pardon" data-x="1066" data-y="640"><b>Pardon</b><span>Speakeasy</span></button>
+      <button class="pin milky" data-venue="milky" data-x="1440" data-y="650"><b>Milky Lane</b></button>
+    </div>
+    <p class="hint">Choose a venue</p>
+  </section>
+  <section id="film" aria-label="Approach film" hidden><video id="video" muted playsinline preload="none"></video>
+    <button class="chip corner" id="skip">Skip film</button></section>
+  <section id="interior" aria-label="Interior" hidden>
+    <canvas id="gl" tabindex="0" aria-label="360 degree view. Drag, or use the arrow keys, to look around."></canvas>
+    <div id="labels"></div>
+    <header><img id="mark" src="assets/logo/mara-wordmark-offwhite.svg" alt="Mara"><b id="markText" hidden></b><h1 id="room"></h1></header>
+    <details id="rooms"><summary>Rooms</summary><div id="roomList"></div></details>
+    <svg id="plan" viewBox="215 250 1470 900" role="img" aria-label="Level 1 plan showing where you are standing"></svg>
+    <div id="light"><label for="lr">Lighting preview</label>
+      <input id="lr" type="range" min="0" max="3" step="1" value="1" aria-valuetext="Day">
+      <div class="ticks"></div></div>
+  </section>
+  <section id="outro" hidden><img src="assets/logo/pardon-hero-white.svg" alt="Pardon"><p>The interior isn’t part of this preview yet.</p>
+    <button class="chip" id="outroBack">Back to building</button><button class="chip" id="replay">Replay film</button></section>
+  <button class="chip" id="back" hidden>Back to building</button>
+  <div id="status" role="status" aria-live="polite" hidden><i></i><span></span></div>
+  <div id="error" role="alert" hidden><p></p><div><button class="chip" id="retry">Try again</button><button class="chip" id="dismiss">Back to building</button></div></div>
+  <p id="ai">Artist’s impression</p>
+</main>
+<noscript>This preview needs JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body></html>
