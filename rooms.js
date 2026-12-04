@@ -329,20 +329,20 @@ export const DESIGN = {
   },
   "images": {
    "morning": {
-    "lo": "assets/pano/m4-gym_morning_v06_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/m4-gym_morning_v07_4k.jpg",
+    "hi": "assets/pano/m4-gym_morning_v07_8k.jpg"
    },
    "day": {
-    "lo": "assets/pano/m4-gym_day_v06_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/m4-gym_day_v07_4k.jpg",
+    "hi": "assets/pano/m4-gym_day_v07_8k.jpg"
    },
    "sunset": {
-    "lo": "assets/pano/m4-gym_sunset_v06_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/m4-gym_sunset_v07_4k.jpg",
+    "hi": "assets/pano/m4-gym_sunset_v07_8k.jpg"
    },
    "night": {
-    "lo": "assets/pano/m4-gym_night_v06_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/m4-gym_night_v07_4k.jpg",
+    "hi": "assets/pano/m4-gym_night_v07_8k.jpg"
    }
   },
   "labels": [
