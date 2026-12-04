@@ -47,4 +47,5 @@ export const VENUES = {
 
 // Fly-through films shown by the "Watch the fly-through" button (venues without one show no button).
 export const FLY = {
-  pardon: 'assets/film/pardon-flythrough_v02_1080p.mp4' };
+  pardon: 'assets/film/pardon-flythrough_v02_1080p.mp4',
+  milky: 'assets/film/milkylane-flythrough_v01_1080p.mp4' };
