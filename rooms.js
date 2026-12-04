@@ -169,12 +169,12 @@ export const DESIGN = {
   },
   "images": {
    "day": {
-    "lo": "assets/pano/m1-reception_day_v05_4k.jpg",
-    "hi": "assets/pano/m1-reception_day_v05_8k.jpg"
+    "lo": "assets/pano/m1-reception_day_v06_4k.jpg",
+    "hi": null
    },
    "night": {
-    "lo": "assets/pano/m1-reception_night_v05_4k.jpg",
-    "hi": "assets/pano/m1-reception_night_v05_8k.jpg"
+    "lo": "assets/pano/m1-reception_night_v06_4k.jpg",
+    "hi": null
    }
   },
   "labels": [
@@ -361,11 +361,6 @@ export const DESIGN = {
     "text": "Dumbbell racks",
     "u": 0.19,
     "v": 0.64
-   },
-   {
-    "text": "Adjustable benches",
-    "u": 0.975,
-    "v": 0.665
    }
   ]
  },
