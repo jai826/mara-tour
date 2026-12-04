@@ -329,19 +329,19 @@ export const DESIGN = {
   },
   "images": {
    "morning": {
-    "lo": "assets/pano/m4-gym_morning_v05_4k.jpg",
+    "lo": "assets/pano/m4-gym_morning_v06_4k.jpg",
     "hi": null
    },
    "day": {
-    "lo": "assets/pano/m4-gym_day_v05_4k.jpg",
+    "lo": "assets/pano/m4-gym_day_v06_4k.jpg",
     "hi": null
    },
    "sunset": {
-    "lo": "assets/pano/m4-gym_sunset_v05_4k.jpg",
+    "lo": "assets/pano/m4-gym_sunset_v06_4k.jpg",
     "hi": null
    },
    "night": {
-    "lo": "assets/pano/m4-gym_night_v05_4k.jpg",
+    "lo": "assets/pano/m4-gym_night_v06_4k.jpg",
     "hi": null
    }
   },
@@ -687,11 +687,11 @@ export const DESIGN = {
   },
   "images": {
    "sunset": {
-    "lo": "assets/pano/p1-bottleshop_sunset_v04_4k.jpg",
+    "lo": "assets/pano/p1-bottleshop_sunset_v05_4k.jpg",
     "hi": null
    },
    "night": {
-    "lo": "assets/pano/p1-bottleshop_night_v04_4k.jpg",
+    "lo": "assets/pano/p1-bottleshop_night_v05_4k.jpg",
     "hi": null
    }
   },
@@ -729,11 +729,11 @@ export const DESIGN = {
   },
   "images": {
    "sunset": {
-    "lo": "assets/pano/p2-dining_sunset_v04_4k.jpg",
+    "lo": "assets/pano/p2-dining_sunset_v05_4k.jpg",
     "hi": null
    },
    "night": {
-    "lo": "assets/pano/p2-dining_night_v04_4k.jpg",
+    "lo": "assets/pano/p2-dining_night_v05_4k.jpg",
     "hi": null
    }
   },
@@ -784,11 +784,11 @@ export const DESIGN = {
   },
   "images": {
    "sunset": {
-    "lo": "assets/pano/p3-bar_sunset_v04_4k.jpg",
+    "lo": "assets/pano/p3-bar_sunset_v05_4k.jpg",
     "hi": null
    },
    "night": {
-    "lo": "assets/pano/p3-bar_night_v04_4k.jpg",
+    "lo": "assets/pano/p3-bar_night_v05_4k.jpg",
     "hi": null
    }
   },
@@ -833,7 +833,7 @@ export const DESIGN = {
   },
   "images": {
    "night": {
-    "lo": "assets/pano/p4-booth_night_v04_4k.jpg",
+    "lo": "assets/pano/p4-booth_night_v05_4k.jpg",
     "hi": null
    }
   },
@@ -867,8 +867,8 @@ export const DESIGN = {
   },
   "images": {
    "night": {
-    "lo": "assets/pano/p5-amenities_night_v04_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/p5-amenities_night_v05_4k.jpg",
+    "hi": "assets/pano/p5-amenities_night_v05_8k.jpg"
    }
   },
   "labels": [
