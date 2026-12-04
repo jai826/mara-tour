@@ -8,7 +8,7 @@ const pano = (room, v) => Object.fromEntries(LIGHTS.map(l => [l, {
 const APPROVED = {
   living: {
     title: 'Living & Kitchen', venue: 'mara', centre: 270, start: { bearing: 296, pitch: -4 },
-    plan: [1001, 460], images: pano('m2-living', 'v07'),
+    plan: [1001, 460], images: pano('m2-living', 'v08'),
     // u,v = position in the panorama image (0–1). to = room to open; otherwise the view turns to face it.
     labels: [
       { text: 'Kitchen', u: .312, v: .46 }, { text: 'Dining', u: .588, v: .60 },
