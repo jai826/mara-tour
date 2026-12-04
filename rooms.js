@@ -329,19 +329,19 @@ export const DESIGN = {
   },
   "images": {
    "morning": {
-    "lo": "assets/pano/m4-gym_morning_v04_4k.jpg",
+    "lo": "assets/pano/m4-gym_morning_v05_4k.jpg",
     "hi": null
    },
    "day": {
-    "lo": "assets/pano/m4-gym_day_v04_4k.jpg",
+    "lo": "assets/pano/m4-gym_day_v05_4k.jpg",
     "hi": null
    },
    "sunset": {
-    "lo": "assets/pano/m4-gym_sunset_v04_4k.jpg",
+    "lo": "assets/pano/m4-gym_sunset_v05_4k.jpg",
     "hi": null
    },
    "night": {
-    "lo": "assets/pano/m4-gym_night_v04_4k.jpg",
+    "lo": "assets/pano/m4-gym_night_v05_4k.jpg",
     "hi": null
    }
   },
