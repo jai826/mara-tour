@@ -10,11 +10,11 @@ export const DESIGN = {
   },
   "images": {
    "day": {
-    "lo": "assets/pano/l1-front_day_v03_4k.jpg",
+    "lo": "assets/pano/l1-front_day_v04_4k.jpg",
     "hi": null
    },
    "night": {
-    "lo": "assets/pano/l1-front_night_v03_4k.jpg",
+    "lo": "assets/pano/l1-front_night_v04_4k.jpg",
     "hi": null
    }
   },
@@ -52,7 +52,7 @@ export const DESIGN = {
   },
   "images": {
    "night": {
-    "lo": "assets/pano/l2-bar_night_v03_4k.jpg",
+    "lo": "assets/pano/l2-bar_night_v04_4k.jpg",
     "hi": null
    }
   },
@@ -92,7 +92,7 @@ export const DESIGN = {
   },
   "images": {
    "night": {
-    "lo": "assets/pano/l3-booths_night_v03_4k.jpg",
+    "lo": "assets/pano/l3-booths_night_v04_4k.jpg",
     "hi": null
    }
   },
@@ -131,7 +131,7 @@ export const DESIGN = {
   },
   "images": {
    "night": {
-    "lo": "assets/pano/l4-rear_night_v03_4k.jpg",
+    "lo": "assets/pano/l4-rear_night_v04_4k.jpg",
     "hi": null
    }
   },
