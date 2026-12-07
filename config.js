@@ -16,7 +16,8 @@ const APPROVED = {
       { text: 'Rooftop deck', u: .955, v: .53, to: 'deck' } ] },
   deck: {
     title: 'Rooftop Deck', venue: 'mara', centre: 180, start: { bearing: 150, pitch: -3 },
-    plan: [1239, 428], images: pano('m3-deck', 'v08'),
+    plan: [1239, 428], images: { ...pano('m3-deck', 'v08'),  // v09 day/night: new gym behind the glass; sunset/morning v09 still rendering
+      day: { lo: 'assets/pano/m3-deck_day_v09_4k.jpg', hi: null }, night: { lo: 'assets/pano/m3-deck_night_v09_4k.jpg', hi: null } },
     labels: [
       { text: 'Pool', u: .325, v: .51 }, { text: 'Outdoor dining', u: .135, v: .575 },
       { text: 'Living & Kitchen', u: .766, v: .50, to: 'living' } ] }
