@@ -301,8 +301,8 @@ export const DESIGN = {
   },
   "images": {
    "day": {
-    "lo": "assets/pano/m11-lockers_day_v03_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/m11-lockers_day_v04_4k.jpg",
+    "hi": "assets/pano/m11-lockers_day_v04_8k.jpg"
    }
   },
   "labels": [
@@ -466,8 +466,8 @@ export const DESIGN = {
   },
   "images": {
    "day": {
-    "lo": "assets/pano/m7-ensuite_day_v02_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/m7-ensuite_day_v03_4k.jpg",
+    "hi": "assets/pano/m7-ensuite_day_v03_8k.jpg"
    }
   },
   "labels": [
@@ -594,8 +594,8 @@ export const DESIGN = {
   },
   "images": {
    "day": {
-    "lo": "assets/pano/m8s-shower_day_v02_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/m8s-shower_day_v03_4k.jpg",
+    "hi": "assets/pano/m8s-shower_day_v03_8k.jpg"
    }
   },
   "labels": [
@@ -622,8 +622,8 @@ export const DESIGN = {
   },
   "images": {
    "day": {
-    "lo": "assets/pano/m8w-toilet_day_v02_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/m8w-toilet_day_v03_4k.jpg",
+    "hi": "assets/pano/m8w-toilet_day_v03_8k.jpg"
    }
   },
   "labels": [
@@ -650,8 +650,8 @@ export const DESIGN = {
   },
   "images": {
    "day": {
-    "lo": "assets/pano/m9-accessible_day_v02_4k.jpg",
-    "hi": null
+    "lo": "assets/pano/m9-accessible_day_v03_4k.jpg",
+    "hi": "assets/pano/m9-accessible_day_v03_8k.jpg"
    }
   },
   "labels": [
