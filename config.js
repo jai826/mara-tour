@@ -4,11 +4,13 @@ import { DESIGN } from './rooms.js';
 export const LIGHTS = ['morning', 'day', 'sunset', 'night'];
 const pano = (room, v) => Object.fromEntries(LIGHTS.map(l => [l, {
   lo: `assets/pano/${room}_${l}_${v}_4k.jpg`, hi: `assets/pano/${room}_${l}_${v}_8k.jpg` }]));
+// 4K only (no 8K master yet): the viewer stays on the 4K image.
+const pano4 = (room, v) => Object.fromEntries(LIGHTS.map(l => [l, { lo: `assets/pano/${room}_${l}_${v}_4k.jpg`, hi: null }]));
 
 const APPROVED = {
   living: {
     title: 'Living & Kitchen', venue: 'mara', centre: 270, start: { bearing: 296, pitch: -4 },
-    plan: [1001, 460], images: pano('m2-living', 'v08'),
+    plan: [1001, 460], images: pano4('m2-living', 'v09'),  // v09 (9 Dec); 8K v10 to follow
     // u,v = position in the panorama image (0–1). to = room to open; otherwise the view turns to face it.
     labels: [
       { text: 'Kitchen', u: .312, v: .46 }, { text: 'Dining', u: .588, v: .60 },
@@ -16,8 +18,7 @@ const APPROVED = {
       { text: 'Rooftop deck', u: .955, v: .53, to: 'deck' } ] },
   deck: {
     title: 'Rooftop Deck', venue: 'mara', centre: 180, start: { bearing: 150, pitch: -3 },
-    plan: [1239, 428], images: { ...pano('m3-deck', 'v08'),  // v09 day/night: new gym behind the glass; sunset/morning v09 still rendering
-      day: { lo: 'assets/pano/m3-deck_day_v09_4k.jpg', hi: null }, night: { lo: 'assets/pano/m3-deck_night_v09_4k.jpg', hi: null } },
+    plan: [1239, 428], images: pano4('m3-deck', 'v09'),  // v09: new gym behind the glass, all four lights; 8K v10 to follow
     labels: [
       { text: 'Pool', u: .325, v: .51 }, { text: 'Outdoor dining', u: .135, v: .575 },
       { text: 'Living & Kitchen', u: .766, v: .50, to: 'living' } ] }
