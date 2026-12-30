@@ -504,8 +504,8 @@ export const DESIGN = {
   },
   "images": {
    "day": {
-    "lo": "assets/pano/m8-bathroom_day_v05_4k.jpg",
-    "hi": "assets/pano/m8-bathroom_day_v05_8k.jpg"
+    "lo": "assets/pano/m8-bathroom_day_v06_4k.jpg",
+    "hi": null
    }
   },
   "labels": [
@@ -549,8 +549,8 @@ export const DESIGN = {
   },
   "images": {
    "day": {
-    "lo": "assets/pano/m8f-bathroom_day_v04_4k.jpg",
-    "hi": "assets/pano/m8f-bathroom_day_v04_8k.jpg"
+    "lo": "assets/pano/m8f-bathroom_day_v05_4k.jpg",
+    "hi": null
    }
   },
   "labels": [
@@ -594,8 +594,8 @@ export const DESIGN = {
   },
   "images": {
    "day": {
-    "lo": "assets/pano/m8s-shower_day_v03_4k.jpg",
-    "hi": "assets/pano/m8s-shower_day_v03_8k.jpg"
+    "lo": "assets/pano/m8s-shower_day_v04_4k.jpg",
+    "hi": null
    }
   },
   "labels": [
@@ -622,8 +622,8 @@ export const DESIGN = {
   },
   "images": {
    "day": {
-    "lo": "assets/pano/m8w-toilet_day_v03_4k.jpg",
-    "hi": "assets/pano/m8w-toilet_day_v03_8k.jpg"
+    "lo": "assets/pano/m8w-toilet_day_v04_4k.jpg",
+    "hi": null
    }
   },
   "labels": [
